@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.vrm",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/chat",
+      "dest": "api.py"
+    },
+    {
+      "src": "/tts_sarvam",
+      "dest": "api.py"
+    },
+    {
+      "src": "/feedback",
+      "dest": "api.py"
+    },
+    {
+      "src": "/status",
+      "dest": "api.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
